@@ -6,4 +6,4 @@ Disallow: /cart
 Disallow: /account
 Disallow: /orders
 
-Sitemap: https://tealeaf.example/sitemap.xml
+Sitemap: https://tealeaf-nine.vercel.app/sitemap.xml

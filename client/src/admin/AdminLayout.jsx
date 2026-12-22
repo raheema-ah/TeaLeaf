@@ -111,15 +111,16 @@ export default function AdminLayout() {
 
       {/* Main Content */}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-espresso/10 bg-white/95 px-4 backdrop-blur-sm sm:px-6 lg:px-8 dark:border-cream/10 dark:bg-forest-900">
+        <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-3 border-b border-espresso/10 bg-white/95 px-4 backdrop-blur-sm sm:px-6 lg:px-8 dark:border-cream/10 dark:bg-forest-900">
           <button
             onClick={() => setSidebarOpen(true)}
             aria-label="Open admin menu"
-            className="rounded-lg p-2 text-espresso hover:bg-forest/10 lg:hidden dark:text-cream"
+            aria-expanded={sidebarOpen}
+            className="shrink-0 rounded-lg border border-espresso/15 p-2 text-espresso hover:bg-forest/10 lg:hidden dark:border-cream/15 dark:text-cream"
           >
             <Menu className="h-5 w-5" />
           </button>
-          <p className="font-serif text-xl font-medium text-forest dark:text-cream">
+          <p className="truncate font-serif text-lg font-medium text-forest sm:text-xl dark:text-cream">
             TeaLeaf Management Console
           </p>
           <span className="hidden rounded-full bg-forest/10 px-3 py-1 text-xs font-semibold text-forest sm:inline-block dark:bg-gold/15 dark:text-gold">

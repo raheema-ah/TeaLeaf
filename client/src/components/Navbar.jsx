@@ -63,9 +63,9 @@ export default function Navbar() {
             : 'border-b border-espresso/[0.06] bg-cream/95 dark:border-cream/10 dark:bg-forest-950'
         }`}
       >
-        <div className="container-lux flex h-20 items-center justify-between gap-4">
+        <div className="container-lux flex h-20 items-center justify-between gap-2 sm:gap-4">
           {/* Left: Brand Logo */}
-          <Link to="/" className="shrink-0 focus:outline-none" aria-label="TeaLeaf Home">
+          <Link to="/" className="min-w-0 shrink-0 focus:outline-none" aria-label="TeaLeaf Home">
             <Logo />
           </Link>
 
@@ -90,11 +90,11 @@ export default function Navbar() {
           </nav>
 
           {/* Right: Actions */}
-          <div className="flex items-center gap-1 sm:gap-2">
+          <div className="flex shrink-0 items-center gap-0.5 sm:gap-2">
             <button
               onClick={() => setSearchOpen(true)}
               aria-label="Search products"
-              className="rounded-full p-2 text-espresso/80 transition hover:bg-forest/10 hover:text-forest dark:text-cream/80 dark:hover:bg-cream/10 dark:hover:text-gold"
+              className="rounded-full p-1.5 text-espresso/80 transition hover:bg-forest/10 hover:text-forest sm:p-2 dark:text-cream/80 dark:hover:bg-cream/10 dark:hover:text-gold"
             >
               <Search className="h-[19px] w-[19px]" />
             </button>
@@ -102,7 +102,7 @@ export default function Navbar() {
             <button
               onClick={toggleDarkMode}
               aria-label={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
-              className="rounded-full p-2 text-espresso/80 transition hover:bg-forest/10 hover:text-forest dark:text-cream/80 dark:hover:bg-cream/10 dark:hover:text-gold"
+              className="rounded-full p-1.5 text-espresso/80 transition hover:bg-forest/10 hover:text-forest sm:p-2 dark:text-cream/80 dark:hover:bg-cream/10 dark:hover:text-gold"
             >
               {darkMode ? <Sun className="h-[19px] w-[19px]" /> : <Moon className="h-[19px] w-[19px]" />}
             </button>
@@ -134,7 +134,7 @@ export default function Navbar() {
             <Link
               to={isAuthenticated ? '/account' : '/login'}
               aria-label={isAuthenticated ? 'My Account' : 'Sign In'}
-              className="rounded-full p-2 text-espresso/80 transition hover:bg-forest/10 hover:text-forest dark:text-cream/80 dark:hover:bg-cream/10 dark:hover:text-gold"
+              className="rounded-full p-1.5 text-espresso/80 transition hover:bg-forest/10 hover:text-forest sm:p-2 dark:text-cream/80 dark:hover:bg-cream/10 dark:hover:text-gold"
             >
               <User className="h-[19px] w-[19px]" />
             </Link>
@@ -142,7 +142,7 @@ export default function Navbar() {
             <Link
               to="/cart"
               aria-label="Shopping bag"
-              className="relative rounded-full p-2 text-espresso/80 transition hover:bg-forest/10 hover:text-forest dark:text-cream/80 dark:hover:bg-cream/10 dark:hover:text-gold"
+              className="relative rounded-full p-1.5 text-espresso/80 transition hover:bg-forest/10 hover:text-forest sm:p-2 dark:text-cream/80 dark:hover:bg-cream/10 dark:hover:text-gold"
             >
               <ShoppingBag className="h-[19px] w-[19px]" />
               {cart.itemCount > 0 && (
@@ -155,7 +155,8 @@ export default function Navbar() {
             <button
               onClick={() => setMobileOpen(true)}
               aria-label="Open menu"
-              className="ml-1 rounded-full p-2 text-espresso transition hover:bg-forest/10 lg:hidden dark:text-cream dark:hover:bg-cream/10"
+              aria-expanded={mobileOpen}
+              className="ml-1 shrink-0 rounded-full border border-espresso/15 p-1.5 text-espresso transition hover:bg-forest/10 lg:hidden sm:p-2 dark:border-cream/15 dark:text-cream dark:hover:bg-cream/10"
             >
               <Menu className="h-5 w-5" />
             </button>
@@ -224,7 +225,7 @@ export default function Navbar() {
             className="absolute inset-0 bg-espresso-900/60 backdrop-blur-sm"
             onClick={() => setMobileOpen(false)}
           />
-          <aside className="absolute right-0 top-0 flex h-full w-80 max-w-[85vw] flex-col bg-cream p-6 shadow-2xl dark:bg-forest-950">
+          <aside className="absolute right-0 top-0 flex h-full w-80 max-w-[85vw] flex-col overflow-y-auto bg-cream p-6 shadow-2xl dark:bg-forest-950">
             <div className="mb-6 flex items-center justify-between border-b border-espresso/10 pb-4 dark:border-cream/10">
               <Logo />
               <button

@@ -24,6 +24,9 @@ const __dirname = path.dirname(__filename);
 
 const app = express();
 
+// Trust Vercel / reverse-proxy headers for express-rate-limit
+app.set('trust proxy', 1);
+
 // Security headers
 app.use(
   helmet({
@@ -34,7 +37,18 @@ app.use(
 // CORS configuration
 const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173')
   .split(',')
-  .map((o) => o.trim());
+  .map((o) => o.trim())
+  .filter(Boolean);
+
+for (const host of [
+  process.env.VERCEL_URL,
+  process.env.VERCEL_BRANCH_URL,
+  process.env.VERCEL_PROJECT_PRODUCTION_URL,
+]) {
+  if (host) {
+    allowedOrigins.push(`https://${host}`);
+  }
+}
 
 app.use(
   cors({
@@ -66,11 +80,25 @@ const authLimiter = rateLimit({
 });
 
 // Uploaded product images
-app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
+const uploadsStaticDir = process.env.VERCEL
+  ? path.join('/tmp', 'uploads')
+  : path.join(__dirname, 'uploads');
+app.use('/uploads', express.static(uploadsStaticDir));
 
 // Health check
 app.get('/api/health', (_req, res) => {
   res.json({ status: 'ok', service: 'TeaLeaf API', timestamp: new Date().toISOString() });
+});
+
+// Ensure MongoDB is connected on serverless cold starts
+app.use(async (req, res, next) => {
+  if (req.path === '/api/health') return next();
+  try {
+    await connectDB();
+    next();
+  } catch (error) {
+    next(error);
+  }
 });
 
 // Dynamic SEO sitemap.xml
@@ -137,6 +165,6 @@ const startServer = async () => {
 // Export app for integration testing
 export default app;
 
-if (process.env.NODE_ENV !== 'test') {
+if (process.env.NODE_ENV !== 'test' && !process.env.VERCEL) {
   startServer();
 }
