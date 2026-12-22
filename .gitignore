@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+client/node_modules/
+server/node_modules/
+
+# Environment variables (never commit real secrets)
+.env
+server/.env
+client/.env
+*.local
+
+# Production builds
+client/dist/
+dist/
+
+# Uploaded runtime assets
+server/uploads/*
+!server/uploads/.gitkeep
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
